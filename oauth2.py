@@ -59,25 +59,43 @@ def get_current_user(
     token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db)
 ):
-
     payload = verify_access_token(token)
 
     user_id = payload.get("sub")
 
+    if not user_id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid authentication token"
+        )
+
+    try:
+        user_id = int(user_id)
+    except (ValueError, TypeError):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid authentication token"
+        )
+
     user = db.query(User).filter(
-        User.id == int(user_id)
+        User.id == user_id
     ).first()
 
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User not found"
+        )
+
     return user
+
 
 
 
 def get_current_admin(
     current_user = Depends(get_current_user)
 ):
-    print("===== ADMIN CHECK =====")
-    print("CURRENT USER:", current_user.email)
-    print("IS ADMIN:", current_user.is_admin)
+   
 
     if not current_user.is_admin:
         raise HTTPException(

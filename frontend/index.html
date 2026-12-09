@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopMind AI - Smart Shopping Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            ShopMind <span>AI</span>
+        </a>
+
+        <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#assistant">AI Assistant</a>
+    <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+</nav>
+
+        <button class="login-button" id="login-toggle" type="button">
+    Login
+</button>
+    </header>
+
+
+<!-- Login section -->
+<section class="login-section" id="login-section" hidden>
+
+    <div class="login-card">
+
+        <h2>Welcome to ShopMind AI</h2>
+
+        <p>Login to start your AI shopping experience.</p>
+
+        <form id="login-form">
+
+            <label for="login-email">Email address</label>
+
+            <input
+                type="email"
+                id="login-email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="login-password">Password</label>
+
+            <input
+                type="password"
+                id="login-password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <p id="login-status" aria-live="polite"></p>
+
+    </div>
+
+</section>
+
+
+
+    <!-- Main homepage -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="tagline">
+                    YOUR PERSONAL AI SHOPPING ASSISTANT
+                </span>
+
+                <h1>
+                    Shopping made
+                    <span>smarter.</span>
+                </h1>
+
+                <p>
+                    Tell us what you're looking for.
+                    Let AI find the right products for you.
+                </p>
+
+                <!-- Product search form -->
+                <form id="search-form" class="search-form">
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Try: Comfortable running shoes under ₹3000"
+                        required
+                    >
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                </form>
+
+                <p class="search-note">
+                    Search naturally. Discover intelligently.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Product results -->
+        <section class="products-section" id="products">
+
+            <div class="section-heading">
+                <div>
+                    <span class="tagline">DISCOVER PRODUCTS</span>
+                    <h2>Find your perfect match</h2>
+                </div>
+            </div>
+
+            <div id="product-grid" class="product-grid">
+
+                <div class="empty-state">
+                    <h3>Ready to discover something?</h3>
+                    <p>Enter what you're looking for in the search box above.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Shopping cart -->
+<section class="cart-section" id="cart">
+
+    <div class="section-heading">
+        <div>
+            <span class="tagline">YOUR SHOPPING</span>
+            <h2>My Cart</h2>
+        </div>
+    </div>
+
+    <div id="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-summary">
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+
+        <button id="checkout-button" type="button" disabled>
+            Proceed to Checkout
+        </button>
+
+        <p id="checkout-status" aria-live="polite"></p>
+    </div>
+
+</section>
+
+
+        <!-- AI assistant introduction -->
+        
+<section class="assistant-section" id="assistant">
+
+    <div class="assistant-header">
+        <span class="tagline">YOUR PERSONAL SHOPPING ASSISTANT</span>
+
+        <h2>Meet ShopMind AI</h2>
+
+        <p>
+            Ask anything about products, recommendations
+            or shopping. I'm here to help!
+        </p>
+    </div>
+
+    <!-- Chat messages appear here -->
+    <div class="chat-container">
+
+        <div id="chat-messages" class="chat-messages">
+
+            <div class="chat-message assistant-message">
+                <span class="message-label">ShopMind AI</span>
+                <p>
+                    Hi! Welcome to ShopMind AI.
+                    What are you looking for today?
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Customer message form -->
+        <form id="chat-form" class="chat-form">
+
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Ask me anything about shopping..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">
+                Send
+            </button>
+
+        </form>
+
+        <p class="chat-note">
+            Powered by ShopMind AI
+        </p>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ShopMind AI. Smart shopping starts here.</p>
+    </footer>
+
+</body>
+</html>

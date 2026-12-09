@@ -1,18 +1,28 @@
 
 #A model is a Python representation of a database table.For example, our User model will describe the users tableSQLAlchemy will use our Python model to create this table in PostgreSQL.
 
-from sqlalchemy import Column , Integer , String ,Boolean , ForeignKey
+from sqlalchemy import (
+    Column,
+    Integer,
+    String,
+    Boolean,
+    ForeignKey,
+    DateTime,
+    JSON,
+    UniqueConstraint,
+    func,
+)
 from database import base
 
 
 class User(base):
     __tablename__ = "users"
 
-    id = Column(Integer , primary_key=True)
-    email = Column(String,unique=True,nullable=False)
-    password = Column(String,nullable=False)
-    is_admin = Column(Boolean,default=False)
-
+    id = Column(Integer, primary_key=True)
+    email = Column(String, unique=True, nullable=False)
+    password = Column(String, nullable=False)
+    is_admin = Column(Boolean, default=False)
+    
 class Products(base):
     __tablename__ = "products"
 
@@ -41,3 +51,22 @@ class OrderItem(base):
     product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
     quantity = Column(Integer, nullable=False)
     price = Column(Integer, nullable=False)
+
+class Event(base):
+    __tablename__ = "events"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    event_id = Column(String, nullable=False, unique=True, index=True)
+
+    event_type = Column(String, nullable=False)
+
+    payload = Column(JSON, nullable=False)
+
+    status = Column(String, nullable=False, default="pending")
+
+    created_at = Column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )

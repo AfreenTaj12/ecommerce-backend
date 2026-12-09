@@ -1,0 +1,645 @@
+
+/* 1. Basic page settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #faf9ff;
+    color: #24213a;
+    line-height: 1.6;
+}
+
+
+/* 2. Navigation bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: white;
+    border-bottom: 1px solid #eeeaf5;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #292443;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #7955df;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #55516b;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.navbar nav a:hover {
+    color: #7955df;
+}
+
+.login-button {
+    background-color: #7955df;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background-color: #6240c4;
+}
+
+
+/* 3. Hero section */
+
+.hero {
+    padding: 100px 20px 90px;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #f1edff,
+        #ffffff,
+        #eeeaff
+    );
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.tagline {
+    color: #7955df;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.15;
+    margin: 20px 0;
+    color: #292443;
+}
+
+.hero h1 span {
+    color: #7955df;
+}
+
+.hero-content > p {
+    color: #777287;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+
+/* 4. Search form */
+
+.search-form {
+    display: flex;
+    max-width: 700px;
+    margin: 30px auto 15px;
+    padding: 8px;
+    background-color: white;
+    border: 1px solid #e7e1f3;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(60, 40, 100, 0.08);
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 14px;
+    font-size: 15px;
+    color: #292443;
+}
+
+.search-form button {
+    background-color: #7955df;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: #6240c4;
+}
+
+.search-note {
+    font-size: 13px !important;
+    color: #9993aa !important;
+}
+
+
+/* 5. Product section */
+
+.products-section {
+    padding: 70px 8%;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    text-align: center;
+    background-color: white;
+    border: 1px dashed #d9d0ee;
+    border-radius: 14px;
+}
+
+.empty-state p {
+    color: #888399;
+    margin-top: 8px;
+}
+
+
+/* 6. AI assistant section */
+
+.assistant-section {
+    margin: 20px 8% 70px;
+    padding: 55px 25px;
+    background-color: #292443;
+    color: white;
+    text-align: center;
+    border-radius: 18px;
+}
+
+.assistant-section h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.assistant-section p {
+    color: #ded9ee;
+}
+
+
+/* 7. Footer */
+
+footer {
+    padding: 25px;
+    background-color: white;
+    border-top: 1px solid #eeeaf5;
+    text-align: center;
+    color: #888399;
+    font-size: 13px;
+}
+
+
+/* 8. Mobile responsive design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+        padding: 18px 5%;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero {
+        padding: 70px 18px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .search-form {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .products-section {
+        padding: 50px 5%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .assistant-section {
+        margin: 10px 5% 45px;
+    }
+}
+
+
+.product-card {
+    background: white;
+    border: 1px solid #eeeaf5;
+    border-radius: 14px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(60, 40, 100, 0.08);
+}
+
+.product-card h3 {
+    margin: 12px 0;
+    font-size: 19px;
+}
+
+.product-card p {
+    color: #777287;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.product-category {
+    color: #7955df;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.product-stock {
+    color: #16834a;
+    font-size: 13px;
+}
+
+.search-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* AI Assistant Header */
+
+.assistant-header {
+    margin-bottom: 30px;
+}
+
+.assistant-header h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.assistant-header p {
+    color: #ded9ee;
+}
+
+
+/* Chat Container */
+
+.chat-container {
+    max-width: 700px;
+    margin: 30px auto 0;
+    padding: 22px;
+    background: white;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Chat Messages Area */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 220px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 12px;
+    background: #faf9ff;
+    border-radius: 12px;
+}
+
+
+/* Individual Message */
+
+.chat-message {
+    max-width: 80%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.chat-message p {
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+
+/* AI Message */
+
+.assistant-message {
+    align-self: flex-start;
+    background: #eeeaff;
+    color: #292443;
+}
+
+
+/* Customer Message */
+
+.user-message {
+    align-self: flex-end;
+    background: #7955df;
+    color: white;
+}
+
+
+/* Message Labels */
+
+.message-label {
+    font-size: 11px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+
+/* Chat Input Form */
+
+.chat-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #e2ddef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.chat-form input:focus {
+    border-color: #7955df;
+}
+
+.chat-form button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 9px;
+    background: #7955df;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.chat-form button:hover {
+    background: #6240c4;
+}
+
+.chat-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Chat Footer */
+
+.chat-note {
+    margin-top: 14px;
+    text-align: center;
+    color: #9993aa !important;
+    font-size: 12px;
+}
+
+
+/* Mobile Design */
+
+@media (max-width: 768px) {
+
+    .assistant-header h2 {
+        font-size: 26px;
+    }
+
+    .chat-container {
+        padding: 14px;
+    }
+
+    .chat-form {
+        flex-direction: column;
+    }
+
+    .chat-form button {
+        width: 100%;
+    }
+
+    .chat-message {
+        max-width: 95%;
+    }
+}
+
+
+/* Chat product recommendations */
+
+.chat-recommendations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.chat-product-card {
+    background: white;
+    color: #292443;
+    border: 1px solid #e7e1f3;
+    border-radius: 10px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.chat-product-card span {
+    color: #7955df;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.chat-product-card h4 {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.chat-product-card p {
+    color: #7955df;
+    font-weight: bold;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .chat-recommendations {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Fix chat message text visibility */
+
+.chat-message p {
+    color: inherit;
+}
+
+.user-message {
+    background-color: #7955df;
+    color: #ffffff;
+}
+
+.assistant-message {
+    background-color: #eeeaff;
+    color: #292443;
+}
+
+.user-message .message-label,
+.assistant-message .message-label {
+    color: inherit;
+    font-weight: bold;
+}
+
+
+.login-section {
+    padding: 30px 20px;
+    background: #f1edff;
+}
+
+.login-section[hidden] {
+    display: none;
+}
+
+.login-card {
+    max-width: 420px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(60, 40, 100, 0.08);
+    color: #292443;
+}
+
+.login-card h2 {
+    margin-bottom: 8px;
+}
+
+.login-card p {
+    color: #777287;
+    margin-bottom: 20px;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#login-form label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#login-form input {
+    padding: 12px;
+    border: 1px solid #e2ddef;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#login-form button {
+    padding: 13px;
+    background: #7955df;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#login-status {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Shopping Cart */
+
+.cart-section {
+    padding: 60px 8%;
+    background-color: #f8f7fc;
+}
+
+#cart-items {
+    margin-top: 25px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: white;
+    border-radius: 12px;
+}
+
+.cart-item button {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.cart-summary {
+    margin-top: 25px;
+}
+
+#checkout-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
