@@ -4,7 +4,7 @@ from fastapi import FastAPI, Depends, Query, HTTPException
 from database import base, engine
 import models
 
-from routers import auth, users, products, orders
+from routers import auth, users, products, orders, cart, payments
 
 from ai.product_search import (
     collection,
@@ -43,6 +43,8 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(products.router)
 app.include_router(orders.router)
+app.include_router(cart.router)
+app.include_router(payments.router)
 
 
 # Home endpoint

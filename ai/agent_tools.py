@@ -2,7 +2,7 @@
 from langchain_core.tools import tool
 from ai.product_search import collection, model
 from database import SessionLocal
-from models import Products
+from models import Products, order
 
 
 @tool

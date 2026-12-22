@@ -27,6 +27,9 @@ chroma_db/
 # Pytest cache
 .pytest_cache/
 
+# Test server log
+tests/.test_server.log
+
 # Local environment files
 .env.*
 !.env.example
