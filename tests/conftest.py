@@ -149,6 +149,9 @@ def test_server():
     env["DATABASE_URL"] = TEST_DATABASE_URL
     # Run Razorpay gateway calls in mock mode so tests never hit the real API.
     env["RAZORPAY_MOCK_MODE"] = "true"
+    # Use mock sentence-transformers model so tests never download/load
+    # the real all-MiniLM-L6-v2 model (avoids startup memory/timeout issues).
+    env["SENTENCE_TRANSFORMERS_MOCK"] = "true"
 
     # Redirect server output to files so the subprocess pipes never fill up
     # and block the server.

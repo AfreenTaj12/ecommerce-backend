@@ -8,17 +8,6 @@ import models
 
 from routers import auth, users, products, orders, cart, payments
 
-from ai.product_search import (
-    collection,
-    model,
-    recommend_products
-)
-from ai.faq_search import faq_collection
-from ai.shopping_assistant import shopping_assistant
-from ai.rag import answer_faq_question
-from ai.agent import agent
-from ai.agent_tools import get_order_history
-
 from oauth2 import get_current_user
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -65,6 +54,8 @@ def ai_product_search(
     query: str,
     max_price: int = None
 ):
+    from ai.product_search import collection, model
+
     query_embedding = model.encode(query).tolist()
 
     search_filter = None
@@ -102,12 +93,17 @@ def ai_product_search(
 # AI shopping assistant
 @app.get("/ai/shopping-assistant")
 def ai_shopping_assistant(query: str):
+    from ai.shopping_assistant import shopping_assistant
+
     return shopping_assistant(query)
 
 
 # AI FAQ search
 @app.get("/ai/faq")
 def ai_faq_search(query: str):
+    from ai.product_search import model
+    from ai.faq_search import faq_collection
+
     query_embedding = model.encode(query).tolist()
 
     results = faq_collection.query(
@@ -134,6 +130,8 @@ def ai_faq_search(query: str):
 # AI product recommendations
 @app.get("/ai/recommend/{product_id}")
 def get_product_recommendations(product_id: int):
+    from ai.product_search import recommend_products
+
     recommendations = recommend_products(product_id)
 
     if not recommendations:
@@ -151,12 +149,16 @@ def get_product_recommendations(product_id: int):
 # AI chat
 @app.get("/ai/chat")
 def ai_shopping_chat(query: str):
+    from ai.shopping_assistant import shopping_assistant
+
     return shopping_assistant(query)
 
 
 # Basic RAG FAQ assistant
 @app.get("/ai/rag")
 def rag_faq_assistant(query: str):
+    from ai.rag import answer_faq_question
+
     return answer_faq_question(query)
 
 
@@ -197,6 +199,8 @@ def shopmind_agent(
     ),
     current_user: models.User = Depends(get_current_user)
 ):
+    from ai.agent import agent
+    from ai.agent_tools import get_order_history
 
     # 1. Validate prompt safety
     if not check_prompt_safety(query):

@@ -1,23 +1,43 @@
 
-import chromadb
-from sentence_transformers import SentenceTransformer
+import os
 
 from database import SessionLocal
 from models import Products
 
 
-# Load the embedding model
-model = SentenceTransformer("all-MiniLM-L6-v2")
+def _create_mock_model():
+    class _MockModel:
+        def encode(self, text):
+            import numpy as np
+            return np.zeros(384)
+    return _MockModel()
 
 
-# Connect to ChromaDB
-client = chromadb.PersistentClient(
-    path="./chroma_db"
-)
+def _create_mock_client():
+    class _MockCollection:
+        def query(self, **kwargs):
+            return {"metadatas": [[]], "distances": [[]]}
 
-collection = client.get_or_create_collection(
-    name="products"
-)
+        def get(self, **kwargs):
+            return {"ids": [], "embeddings": [], "metadatas": []}
+
+    class _MockClient:
+        def get_or_create_collection(self, name):
+            return _MockCollection()
+
+    return _MockClient()
+
+
+if os.getenv("SENTENCE_TRANSFORMERS_MOCK") == "true":
+    model = _create_mock_model()
+    client = _create_mock_client()
+else:
+    import chromadb
+    from sentence_transformers import SentenceTransformer
+    model = SentenceTransformer("all-MiniLM-L6-v2")
+    client = chromadb.PersistentClient(path="./chroma_db")
+
+collection = client.get_or_create_collection(name="products")
 
 def recommend_products(product_id: int, n_results: int = 4):
     results = collection.get(
