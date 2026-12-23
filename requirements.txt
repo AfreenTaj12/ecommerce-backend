@@ -40,7 +40,7 @@ youtube-transcript-api==1.2.4
 SQLAlchemy==2.0.53
 psycopg==3.3.5
 python-dotenv==1.2.3
-pwdlib==0.3.1
+pwdlib[argon2]==0.3.1
 python-multipart==0.0.32
 groq==1.7.0
 langchain==1.5.2
