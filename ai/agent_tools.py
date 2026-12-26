@@ -7,75 +7,81 @@ from models import Products, order
 
 @tool
 def search_products(query: str, max_price: int = None) -> dict:
-    """
-    Search products using a customer's description.
-    Optionally filter products by maximum price.
-    """
+    """Search products semantically and retrieve their current prices from PostgreSQL."""
 
     query_embedding = model.encode(query).tolist()
 
-    search_filter = None
-
-    if max_price is not None:
-        search_filter = {
-            "price": {"$lte": max_price}
-        }
-
+    # Search ChromaDB for semantically similar products.
+    # We will apply the budget using current PostgreSQL prices.
     results = collection.query(
         query_embeddings=[query_embedding],
-        n_results=10,
-        where=search_filter
+        n_results=10
     )
 
-    products = []
+    db = SessionLocal()
 
-    query_words = query.lower().split()
+    try:
+        products = []
+        query_words = query.lower().split()
 
-    product_keywords = [
-        "headphones", "shoes", "sneakers",
-        "running", "laptop"
-    ]
+        product_keywords = [
+            "headphones", "shoes", "sneakers", "running", "laptop"
+        ]
 
-    requested_type = next(
-        (word for word in product_keywords if word in query_words),
-        None
-    )
+        requested_type = next(
+            (word for word in product_keywords if word in query_words),
+            None
+        )
 
-    if requested_type == "running":
-        requested_type = "shoes"
+        if requested_type == "running":
+            requested_type = "shoes"
 
-    for metadata, distance in zip(
-        results["metadatas"][0],
-        results["distances"][0]
-    ):
-
-        if distance > 1.25:
-            continue
-
-        product_name = metadata["name"].lower()
-
-        if requested_type:
-            if requested_type == "shoes":
-                if "shoes" not in product_name and "sneakers" not in product_name:
-                    continue
-            elif requested_type not in product_name:
+        for metadata, distance in zip(
+            results["metadatas"][0],
+            results["distances"][0]
+        ):
+            if distance > 1.25:
                 continue
 
-        products.append({
-            "product_id": metadata["product_id"],
-            "name": metadata["name"],
-            "category": metadata["category"],
-            "price": metadata["price"]
-        })
+            product_id = metadata["product_id"]
 
-    return {
-        "products": products,
-        "message": (
-            "No matching products found."
-            if not products
-            else "Matching products found."
-        )
-    }
+            product_name = metadata["name"].lower()
+
+            if requested_type:
+                if requested_type == "shoes":
+                    if "shoes" not in product_name and "sneakers" not in product_name:
+                        continue
+                elif requested_type not in product_name:
+                    continue
+
+            # Fetch the latest product information from PostgreSQL.
+            product = db.query(Products).filter(
+                Products.id == product_id
+            ).first()
+
+            if not product:
+                continue
+
+            # Apply budget using the current database price.
+            if max_price is not None and product.price > max_price:
+                continue
+
+            products.append({
+                "product_id": product.id,
+                "name": product.name,
+                "category": metadata["category"],
+                "price": float(product.price)
+            })
+
+        return {
+            "products": products,
+            "message": "No matching products found."
+            if not products else "Matching products found."
+        }
+
+    finally:
+        db.close()
+
 
 
 @tool
